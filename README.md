@@ -14,15 +14,17 @@ BhaiLang is a playful educational language (“bro speak”). This compiler acce
 
 ## Features
 
-| Area | Capability |
-|------|------------|
-| **Lexer** | Start states (`INITIAL` → `PROGRAM` → `AFTER_PROG`); line comments `//`; block comments `/* */`; identifiers; integers and floats; double- and single-quoted strings |
-| **Parser** | Full grammar for declarations, blocks, `agar` chains, `jab tak` loops, `bol bhai` with multiple comma-separated expressions |
-| **Semantics** | Symbol table; undeclared / duplicate declarations; use-before-init; typed `int` / `float` / `string` constraints where declared; `bas kar bhai` / `agla dekh bhai` only inside loops |
-| **TAC** | Temporaries and labels; constant folding; dead temporary elimination |
-| **Execution** | AST-style interpreter after successful parse |
-| **Diagnostics** | `--tokens` mode prints lexeme stream; semantic/syntax messages on stderr |
-| **Interactive** | REPL-style buffer until `basKarBhai` |
+
+| Area            | Capability                                                                                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Lexer**       | Start states (`INITIAL` → `PROGRAM` → `AFTER_PROG`); line comments `//`; block comments `/* */`; identifiers; integers and floats; double- and single-quoted strings                 |
+| **Parser**      | Full grammar for declarations, blocks, `agar` chains, `jab tak` loops, `bol bhai` with multiple comma-separated expressions                                                          |
+| **Semantics**   | Symbol table; undeclared / duplicate declarations; use-before-init; typed `int` / `float` / `string` constraints where declared; `bas kar bhai` / `agla dekh bhai` only inside loops |
+| **TAC**         | Temporaries and labels; constant folding; dead temporary elimination                                                                                                                 |
+| **Execution**   | AST-style interpreter after successful parse                                                                                                                                         |
+| **Diagnostics** | `--tokens` mode prints lexeme stream; semantic/syntax messages on stderr                                                                                                             |
+| **Interactive** | REPL-style buffer until `basKarBhai`                                                                                                                                                 |
+
 
 ---
 
@@ -48,6 +50,8 @@ flowchart LR
     F --> G[Execute]
     G --> H[Stdout / phases]
 ```
+
+
 
 If semantic errors occur during execution, the driver reports **Compilation Failed** (success is not claimed after failed semantics).
 
@@ -108,10 +112,6 @@ If semantic errors occur during execution, the driver reports **Compilation Fail
 ├── sample2_input_if_while.bhai
 ├── sample3_errors.bhai
 ├── sample4_doc_loop.bhai
-├── proposal_text/          # Proposal PDF + extracted reference text (submission artifacts)
-│   ├── BhaiLang Proposal.pdf
-│   ├── manuals-text.txt
-│   └── _proposal_extract.txt
 └── tests/
     ├── README.md
     ├── run_tests.sh
@@ -174,7 +174,7 @@ Prints each recognized token and lexeme between `hi bhai` and `bye bhai`:
 ./bhaic
 ```
 
-Type or paste a full program (including `hi bhai` / `bye bhai`), then enter **`basKarBhai`** on its own line to compile and run.
+Type or paste a full program (including `hi bhai` / `bye bhai`), then enter `**basKarBhai**` on its own line to compile and run.
 
 Example session:
 
@@ -239,19 +239,21 @@ Successful runs generally print, in order:
 6. `Three Address Code (TAC):` and `Optimized Code:` sections
 7. `Compilation Successful`
 
-Failures replace the success tail with **`Compilation Failed`** after semantic/syntax/lexical problems (see stderr for details).
+Failures replace the success tail with `**Compilation Failed`** after semantic/syntax/lexical problems (see stderr for details).
 
 ---
 
 ## Technologies used
 
-| Tool | Role |
-|------|------|
-| **Flex** | Scanner generation |
-| **Bison** | LALR parser generation |
+
+| Tool          | Role                                               |
+| ------------- | -------------------------------------------------- |
+| **Flex**      | Scanner generation                                 |
+| **Bison**     | LALR parser generation                             |
 | **GCC (C11)** | Compilation with `-Wall -Wextra -D_DEFAULT_SOURCE` |
-| **GNU Make** | Build orchestration |
-| **Bash** | Test harness |
+| **GNU Make**  | Build orchestration                                |
+| **Bash**      | Test harness                                       |
+
 
 ---
 
@@ -267,12 +269,14 @@ Failures replace the success tail with **`Compilation Failed`** after semantic/s
 
 ## Authors & contributors
 
-| Name | Role |
-|------|------|
+
+| Name               | Role                                                           |
+| ------------------ | -------------------------------------------------------------- |
 | **Ahmad Sharjeel** | Primary author — lexer, parser, semantics, TAC, tooling, tests |
 
+
 - **GitHub:** [@i-ahmad615](https://github.com/i-ahmad615)
-- **Email:** ahmadsharjeel615@gmail.com
+- **Email:** [ahmadsharjeel615@gmail.com](mailto:ahmadsharjeel615@gmail.com)
 
 Course teammates or reviewers may be acknowledged here as your institution requires.
 
