@@ -1,0 +1,8 @@
+hi bhai
+bhai ye hai t = sahi && galat;
+bhai ye hai u = sahi || galat;
+bhai ye hai c = (5 < 10) == sahi;
+bol bhai(t);
+bol bhai(u);
+bol bhai(c);
+bye bhai

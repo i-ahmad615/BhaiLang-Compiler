@@ -1,0 +1,7 @@
+hi bhai
+// line comment
+/* block
+   comment */
+bhai ye hai x = 1;
+bol bhai(x);
+bye bhai

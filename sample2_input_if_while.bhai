@@ -1,0 +1,20 @@
+hi bhai
+
+bhai ye hai n;
+bhai ye hai i = 0;
+bhai ye hai sum = 0;
+
+le bhai(n);
+
+jab tak bhai(i < n) {
+    sum = sum + i;
+    i = i + 1;
+}
+
+agar bhai(sum > 10) {
+    bol bhai("sum greater than 10");
+} warna bhai {
+    bol bhai(sum);
+}
+
+bye bhai

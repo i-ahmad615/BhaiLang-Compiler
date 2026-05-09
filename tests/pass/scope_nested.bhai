@@ -1,0 +1,8 @@
+hi bhai
+bhai ye hai x = 1;
+{
+    bhai ye hai x = 2;
+    bol bhai(x);
+}
+bol bhai(x);
+bye bhai

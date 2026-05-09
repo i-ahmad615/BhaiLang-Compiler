@@ -1,0 +1,10 @@
+hi bhai
+bhai ye hai a = 12;
+agar bhai(a < 15) {
+    bol bhai("lt15");
+} nahi to bhai(a < 20) {
+    bol bhai("lt20");
+} warna bhai {
+    bol bhai("else");
+}
+bye bhai

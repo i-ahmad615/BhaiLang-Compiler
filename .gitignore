@@ -1,0 +1,31 @@
+# Flex/Bison generated sources (rebuild with make)
+lex.yy.c
+parser.tab.c
+parser.tab.h
+
+# Compiled objects and binary
+*.o
+*.obj
+bhaic
+a.out
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python / tooling caches (if any scripts added later)
+__pycache__/
+*.py[cod]
+.cache/
+*.log
+
+# Backups and temp
+*.bak
+*.tmp

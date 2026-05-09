@@ -1,0 +1,9 @@
+hi bhai
+bhai ye hai i = 0;
+bhai ye hai s = 0;
+jab tak bhai(i < 5) {
+    s += i;
+    i += 1;
+}
+bol bhai(s);
+bye bhai

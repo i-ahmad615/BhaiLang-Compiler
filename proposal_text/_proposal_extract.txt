@@ -1,0 +1,236 @@
+ 
+Page | 0  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Lahore Garrison University 
+ 
+SUBMITTED TO: 
+   Mr. Azib Mehmood  
+Computer Sciences 
+ 
+SUBMITTED BY: 
+Ahmad Sharjeel [Fa-23/BSCS/085] 
+Nauman Sajjad  [086] 
+Wardah Fatimah  [100] 
+Areej Zahra  [110] 
+Mahwish Abid  [114] 
+6th Semester – sec C 
+ 
+Assignment details: 
+Course: Compiler Construction 
+      Term Project 
+ 
+ 
+ 
+  
+4/24/2026 
+ 
+Page | 1  
+ 
+Table of Contents 
+BhaiLang Compiler ................................................................................................................. 2 
+1. Abstract ......................................................................................................................... 2 
+2. Introduction .................................................................................................................. 2 
+3. Problem Statement ....................................................................................................... 3 
+4. Objective ....................................................................................................................... 3 
+5. Scope of the Project ..................................................................................................... 4 
+5.1. Included in This Project ......................................................................................... 4 
+5.2. Excluded from This Project ................................................................................... 4 
+6. Methodology ................................................................................................................. 5 
+Phase 1 — Language Study and Grammar Formalisation ............................................. 5 
+Phase 2 — Lexer Implementation (Flex) ....................................................................... 5 
+Phase 3 — Parser Implementation (Bison) .................................................................... 5 
+Phase 4 — Semantic Analysis........................................................................................ 5 
+Phase 5 — Code Generation / Execution ....................................................................... 5 
+Phase 6 — Integration, Testing, and Validation ............................................................. 5 
+7. Proposed Architecture ................................................................................................. 6 
+8. Technologies and Tools ................................................................................................ 6 
+9. Conclusion .................................................................................................................... 6 
+ 
+ 
+ 
+  
+   
+Page | 2  
+ 
+BhaiLang Compiler 
+1. Abstract 
+This proposal outlines the design and implementation of a compiler for BhaiLang — an 
+existing, publicly available esoteric toy programming language developed by Aniket Singh 
+and Rishabh Tripathi, accessible at bhailang.js.org. BhaiLang employs Hinglish (Hindi -
+English) colloquial keywords as its syntax, making it a distinctive and pedagogically 
+interesting compilation target. Rather than designing a new language from scratch, this 
+project leverages the established BhaiLang specification and implements a fully functional 
+compiler for it using Flex for lexical analysis and Bison for syntax analysis. The compiler 
+pipeline covers all canonical phases — tokenization, parsing, semantic analysis, and code 
+generation — culminating in a system that accepts .bhai source files and produces 
+observable execution output via the terminal. 
+2. Introduction 
+BhaiLang is a dynamically typed, open -source toy programming language written in 
+TypeScript and hosted at bhailang.js.org. Its syntax is built entirely around informal South 
+Asian colloquial expressions: programs begin with hi bhai and end with bye bhai, variables 
+are declared with bhai ye hai, output is produced with bol bhai, and control flow is 
+expressed through agar bhai (if), nahi to bhai (else-if), warna bhai (else), and jab tak bhai 
+(while). The language supports integers, floating -point numbers, strings, booleans 
+(sahi/galat), and null values (nalla). 
+Although BhaiLang already has a TypeScript -based interpreter, no Flex/Bison -based 
+compiler exists for it. This project fills that gap by building a compiler from the ground up 
+using classical compiler construction tools. The result will be a standalone executable that 
+reads .bhai source files and produces program output through the terminal, providing a 
+rigorous practical exercise in applied compiler theory. 
+The following table summarizes the BhaiLang keywords that the compiler must recognize: 
+BhaiLang Keyword Meaning / Purpose 
+hi bhai … bye bhai Program entry and exit block 
+bhai ye hai Variable declaration 
+bol bhai Print / output to console 
+agar bhai If condition 
+nahi to bhai Else-if condition 
+warna bhai Else block  
+Page | 3  
+ 
+BhaiLang Keyword Meaning / Purpose 
+jab tak bhai While loop 
+bas kar bhai Break out of loop 
+agla dekh bhai Continue to next iteration 
+sahi / galat Boolean true / false 
+nalla Null value 
+3. Problem Statement 
+BhaiLang currently runs exclusively through its original TypeScript interpreter, which 
+requires a Node.js runtime and does not expose the underlying compilation phases as 
+discrete, inspectable stages. There is no compiler for BhaiLang built with standard 
+compiler-construction tooling such as Flex and Bison, and consequently no formal 
+grammar has been mechanically encoded in BNF/EBNF form for the language. 
+The problem this project addresses is: given the established BhaiLang language 
+specification (syntax, semantics, and keyword set ), design and implement a complete 
+compiler using Flex and Bison — in conjunction with C — that correctly tokenizes, parses, 
+semantically validates, and executes valid BhaiLang programs, and produces clear 
+diagnostic messages for invalid ones, entirely through a terminal-driven workflow. 
+4. Objective 
+The objectives of this project are: 
+✓ Study and formalize the existing BhaiLang language specification into a context -free 
+grammar (CFG) suitable for Bison. 
+✓ Implement a Flex -based lexer that tokenizes BhaiLang source files, correctly 
+recognizing all keywords, identifiers, literals, operators, and delimiters. 
+✓ Implement a Bison -based LALR(1) parser that validates BhaiLang syntax and 
+constructs an Abstract Syntax Tree (AST). 
+✓ Perform semantic analysis on the AST, including symbol table construction, type 
+checking, scope validation, and undefined-variable detection. 
+✓ Generate executable output by tree -walking the AST or emitting intermediate C code, 
+such that valid .bhai programs produce correct results when run from the terminal. 
+✓ Produce informative, line-referenced error messages for lexical, syntactic, and semantic 
+violations. 
+✓ Validate the compiler against a suite of BhaiLang programs covering all language 
+features. 
+  
+Page | 4  
+ 
+5. Scope of the Project 
+5.1. Included in This Project 
+• Full lexer (Flex): recognition of all BhaiLang keywords (hi bhai, bye bhai, bhai ye 
+hai, bol bhai, agar bhai, nahi to bhai, warna bhai, jab tak bhai, bas kar bhai, agla 
+dekh bhai), identifiers, numeric and string literals, boolean and null literals, all 
+operators, semicolons, and block delimiters. 
+• Full parser (Bison):  LALR(1) grammar covering variable declarations, 
+assignments, compound assignment operators (+=, -=, *=, /=), arithmetic and 
+logical expressions, if / else -if / else constructs, while loops with break and 
+continue, print statements (bol bhai with multiple comma-separated arguments), 
+and nested block scoping. 
+• Semantic analysis:  scoped symbol table, type consistency checks, undeclared 
+variable detection, and validation of break/continue usage outside loops. 
+• Execution engine:  AST tree -walk interpreter or C code emission providing 
+observable terminal output. 
+• Error reporting with phase identification (lexical / syntax / semantic) and source 
+line numbers. 
+• Test suite of bhai programs demonstrating all supported language features. 
+5.2. Excluded from This Project 
+• Any modification to the BhaiLang language specification — the existing syntax 
+and semantics are taken as-is from bhailang.js.org. 
+• Compiler optimization passes (constant folding, dead-code elimination, register 
+allocation). 
+• Native machine code or assembly generation; output is produced via C code 
+emission or direct AST interpretation. 
+• Function or procedure definitions (beyond what the BhaiLang specification 
+currently supports). 
+• A graphical user interface, IDE plugin, or language server protocol 
+implementation. 
+• Concurrent or multi-threaded execution semantics. 
+ 
+   
+Page | 5  
+ 
+6. Methodology 
+The project follows a sequential, phase -gated development methodology. Each phase is 
+individually implemented, unit -tested, and signed off before the next phase commences, 
+reflecting the classical incremental compiler construction approach. 
+Phase 1 — Language Study and Grammar Formalization 
+Thoroughly study the BhaiLang specification available at bhailang.js.org and its open-
+source GitHub repository. Derive a complete, unambiguous context-free grammar in EBNF 
+notation covering all supported constructs. Resolve any ambiguities in operator precedence 
+and associativity at this stage before any implementation begins. 
+Phase 2 — Lexer Implementation (Flex) 
+Write Flex rules (.l file) to recognize all BhaiLang tokens using regular expressions. 
+Multi-word keywords such as hi bhai, bye bhai, bhai ye hai, bol bhai, jab tak bhai, agar 
+bhai, nahi to bhai, warna bhai, bas kar bhai, and agla dekh bhai require careful ordering to 
+prevent partial matches. The lexer emits token types consumed by Bison. 
+Phase 3 — Parser Implementation (Bison) 
+Write Bison grammar rules (.y file) that translate the formalized CFG into LALR(1) 
+productions. Semantic actions embedded in productions construct AST nodes. Operator 
+precedence and associativity directives resolve shift-reduce conflicts. 
+Phase 4 — Semantic Analysis 
+Implement an AST traversal pass in C. Maintain a stack -based symbol table to handle 
+BhaiLang's block scoping. Detect and report undeclared variables, type mismatches in 
+expressions, and misplaced break/continue statements. 
+Phase 5 — Code Generation / Execution 
+Implement an AST tree-walk interpreter in C that evaluates expressions and executes 
+statements, printing bol bhai output to stdout. Alternatively, emit equivalent C code and 
+invoke GCC to compile and run it, producing the same observable results. 
+Phase 6 — Integration, Testing, and Validation 
+Combine all phases into a single compiler binary built via a Makefile. Execute the test 
+suite and compare actual output against expected output. Iterate until all tests pass and error 
+messages are informative and correctly positioned.  
+Page | 6  
+ 
+7. Proposed Architecture 
+The compiler is structured as a linear, phase -driven pipeline. All phases are implemented 
+in C, generated or hand -written, and linked into a single standalone executable. The data 
+flow is as follows: 
+bhai Source File  →  Flex Lexer  →  Token Stream  →  Bison Parser  →  AST  →  
+Semantic Analyzer  →  Annotated AST  →  Tree-Walk Interpreter / C Emitter  →  
+Terminal Output 
+8. Technologies and Tools 
+Tool / Technology Role in the Project 
+Flex (Fast Lexical Analyzer) Lexer / scanner generation from regular expression rules 
+Bison (GNU Parser Generator) LALR(1) parser generation from BNF/EBNF grammar rules 
+C (GCC / Clang) Host language for Flex/Bison generated code and runtime 
+execution engine 
+BhaiLang (.bhai source files) Source language — existing syntax, keywords, and 
+semantics from bhailang.js.org 
+GCC / Clang Compilation of Flex/Bison generated C source into an 
+executable compiler binary 
+Make / Makefile Build automation — compiling lexer, parser, and runtime in 
+the correct dependency order 
+Terminal / CMD Execution environment — running the compiler binary and 
+observing program output 
+VS Code Primary code editor with C/C++ and Makefile extensions for 
+development 
+Git & GitHub Version control and collaborative source code management 
+Valgrind (optional) Memory leak detection and runtime error checking on the 
+generated C code 
+9. Conclusion 
+The BhaiLang  Compiler project is a technically rigorous implementation of compiler 
+construction concepts using the publicly defined BhaiLang programming language, 
+allowing full focus on compiler engineering without language design ambiguity. The 
+project utilizes Flex and Bison for lexical and syntax analysis, along with a C-based runtime 
+and Makefile-driven build system to create a complete terminal -executable compiler. The 
+final system will demonstrate end -to-end implementation of lexical analysis, grammar 
+parsing, AST construction, semantic analysis, code generation, and program execution, 
+providing practical mastery of classical compiler construction through a structured and 
+verifiable development approach. 

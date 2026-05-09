@@ -1,0 +1,7 @@
+garbage before program should be ignored
+
+hi bhai
+bol bhai(42);
+bye bhai
+
+this line after bye is ignored too
